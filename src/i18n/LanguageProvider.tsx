@@ -14,8 +14,12 @@ type LanguageContextValue = {
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
-/** Escolha salva > idioma do navegador (pt-* abre em português, o resto em inglês). */
-function detectLanguage(): Lang {
+/**
+ * Escolha salva > idioma do navegador. Segue a ordem de preferência da pessoa:
+ * vale o primeiro idioma da lista que o site oferece (pt-* ou en-*).
+ * Se nenhum dos dois estiver na lista, abre em inglês.
+ */
+export function detectLanguage(): Lang {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved === 'pt' || saved === 'en') return saved;
@@ -23,7 +27,11 @@ function detectLanguage(): Lang {
     // localStorage bloqueado: segue para o idioma do navegador
   }
   const browserLangs = navigator.languages?.length ? navigator.languages : [navigator.language];
-  return browserLangs.some((l) => l.toLowerCase().startsWith('pt')) ? 'pt' : 'en';
+  for (const tag of browserLangs) {
+    const base = tag?.toLowerCase().split('-')[0];
+    if (base === 'pt' || base === 'en') return base;
+  }
+  return 'en';
 }
 
 export function LanguageProvider({ children, title }: { children: ReactNode; title?: PageTitle }) {
