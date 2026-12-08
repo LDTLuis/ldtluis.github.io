@@ -1,0 +1,61 @@
+.diagram {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  height: 176px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.strong {
+  color: var(--text);
+  text-align: right;
+}
+
+.nodes {
+  display: grid;
+  gap: 8px;
+  text-align: center;
+}
+
+.node {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: 8px 4px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.nodeActive {
+  border-color: rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.nodeBottom {
+  color: var(--muted);
+}
+
+.nodeActive .nodeBottom {
+  color: var(--text-dim);
+}
+
+.footer {
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+}

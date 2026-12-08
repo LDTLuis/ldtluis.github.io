@@ -1,7 +1,5 @@
-import { motion } from 'motion/react';
 import { useI18n } from '../i18n/LanguageProvider';
 import type { Lang } from '../i18n/translations';
-import { Icon } from './Icon';
 import styles from './LanguageSwitch.module.css';
 
 const options: ReadonlyArray<{ value: Lang; label: string; name: string }> = [
@@ -14,9 +12,6 @@ export function LanguageSwitch() {
 
   return (
     <div className={styles.switch} role="group" aria-label={t.a11y.language}>
-      <span className={styles.globe}>
-        <Icon name="globe" size={16} />
-      </span>
       {options.map((option) => {
         const selected = option.value === lang;
         return (
@@ -29,13 +24,6 @@ export function LanguageSwitch() {
             aria-label={option.name}
             onClick={() => setLang(option.value)}
           >
-            {selected && (
-              <motion.span
-                layoutId="language-indicator"
-                className={styles.indicator}
-                transition={{ type: 'spring', stiffness: 500, damping: 38 }}
-              />
-            )}
             {option.label}
           </button>
         );

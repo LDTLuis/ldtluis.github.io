@@ -1,11 +1,8 @@
 export type Lang = 'pt' | 'en';
 
-/** Trecho de texto; `tone` destaca palavras dentro de um parágrafo. */
-export type Segment = { text: string; tone?: 'strong' | 'accent' };
-
 const pt = {
   meta: {
-    title: 'Luis Borges · Desenvolvedor Full Stack',
+    title: 'Luis Borges · Desenvolvedor Full Stack & QA',
   },
   a11y: {
     skip: 'Pular para o conteúdo',
@@ -16,135 +13,260 @@ const pt = {
     closeMenu: 'Fechar menu',
     newTab: '(abre em nova aba)',
     resumeIn: 'Baixar currículo em',
+    localTime: 'Horário local em Goiânia',
   },
   nav: {
-    home: 'Início',
-    about: 'Sobre',
-    skills: 'Competências',
     projects: 'Projetos',
+    skills: 'Stack',
+    about: 'Sobre',
     contact: 'Contato',
   },
   resume: 'Currículo',
+  header: {
+    tagline: 'Full Stack & QA',
+    available: 'Disponível p/ oportunidades',
+    availableShort: 'Disponível',
+  },
   hero: {
-    role: 'Desenvolvedor Full Stack',
-    qa: 'QA Automation',
-    lead: [
-      { text: 'Construo aplicações web de ponta a ponta, da API em ' },
-      { text: 'Java e Spring Boot', tone: 'strong' },
-      { text: ' à interface em ' },
-      { text: 'React e TypeScript', tone: 'strong' },
-      { text: ', e cuido da qualidade com ' },
-      { text: 'testes automatizados', tone: 'strong' },
-      { text: ' em cada etapa, do primeiro commit à produção.' },
-    ] as Segment[],
+    eyebrow: 'Full Stack & QA',
+    location: 'Goiânia, GO — Brasil',
+    titleLines: ['Desenvolvimento', 'Full Stack &', 'Qualidade de', 'Software'],
+    lead: 'Desenvolvedor full stack com raízes em QA. Construo APIs em Java e Spring Boot e interfaces em React e TypeScript, com testes automatizados e CI do primeiro commit até a produção.',
+    stackLabel: 'Stack principal',
+    stackValue: 'Java, Spring Boot, React & TypeScript',
     cta: 'Ver projetos',
-    available: 'Disponível para oportunidades',
-    localTime: 'Horário local',
-    location: 'Goiás, Brasil',
-    featured: 'Projeto em destaque',
-    stats: [
-      { value: '600+', label: 'testes automatizados' },
-      { value: '5', label: 'integrações externas' },
-      { value: '2', label: 'unidades em produção' },
+    panel: {
+      title: 'Spa Casa Bali · Em produção',
+      caseStudy: 'Estudo de caso',
+      quality: 'Qualidade & entrega',
+      ci: 'CI a cada pull request',
+      stats: [
+        { value: '600+', label: 'testes automatizados' },
+        { value: '37', label: 'migrações Flyway' },
+        { value: '2', label: 'filiais no ar' },
+      ],
+      testsLabel: 'Testes',
+      testsValue: 'JUnit 5 + Testcontainers',
+      dbLabel: 'Banco',
+      dbValue: 'PostgreSQL real',
+      architecture: 'Arquitetura',
+      integrationsCount: '7 integrações',
+      layers: [
+        { label: 'Front end', value: 'React 19' },
+        { label: 'API REST', value: 'Spring Boot' },
+        { label: 'Dados', value: 'PostgreSQL' },
+      ],
+    },
+  },
+  project: {
+    eyebrow: 'Projetos selecionados',
+    title: 'Índice de projetos',
+    hint: 'Passe o cursor para ver a prévia · clique para abrir o estudo de caso',
+    details: 'Detalhes',
+    viewCase: 'Ver caso',
+    caseLabel: 'Estudo de caso',
+    close: 'Esc / Fechar',
+    closeLabel: 'Fechar estudo de caso',
+    backToIndex: 'Voltar ao índice',
+    screenshot: 'Tela do projeto',
+    sections: {
+      context: 'Contexto & desafio',
+      decisions: 'Decisões técnicas',
+      stack: 'Stack & infraestrutura',
+    },
+    actions: {
+      visit: 'Acessar site',
+      caseStudy: 'Estudo de caso completo',
+      repository: 'Ver repositório',
+      bugs: 'Ver bugs',
+    },
+    /** Textos de cada projeto; as chaves batem com `id` em projects (src/data/site.ts). */
+    items: {
+      casaBali: {
+        title: 'Spa Casa Bali — Agendamento online',
+        shortDesc: 'Agendamento, pagamentos e vale-presente para uma rede de spas com várias filiais',
+        status: 'Em produção',
+        metricBadge: '600+ testes no CI',
+        summary:
+          'API REST em Java 21 + Spring Boot e site em React 19 + TypeScript com painel administrativo: agendamento por disponibilidade real, carrinho, pagamento online (Pix e cartão) e vale-presente.',
+        problem:
+          'A rede já controlava a agenda do balcão no Trinks e no Google Agenda. O site precisava vender horários e vales-presente online, com catálogo e preços por filial, sem nunca vender um horário já ocupado.',
+        decisions: [
+          {
+            label: 'Pagamentos',
+            text: 'Mercado Pago e Asaas atrás de uma interface comum de gateway, com webhooks idempotentes de confirmação e estorno e credenciais isoladas por filial.',
+          },
+          {
+            label: 'Concorrência',
+            text: 'Constraints de exclusão (GiST) no PostgreSQL impedem reservas sobrepostas mesmo com requisições simultâneas; esquema versionado com Flyway.',
+          },
+          {
+            label: 'Agenda',
+            text: 'Sincronização com Google Calendar e Trinks, com eventos via AWS SNS e validação de assinatura.',
+          },
+          {
+            label: 'Segurança',
+            text: 'Autenticação stateless com JWT, rotação de refresh token, BCrypt e proteção contra força bruta.',
+          },
+        ],
+        metrics: [
+          { value: '600+', label: 'testes automatizados' },
+          { value: '37', label: 'migrações Flyway' },
+          { value: '30+', label: 'telas em React' },
+          { value: '2', label: 'filiais no ar' },
+        ],
+        diagram: {
+          title: 'Fluxo de reserva',
+          tag: 'Sem dupla marcação',
+          nodes: [
+            { top: 'Filial', bottom: 'Catálogo' },
+            { top: 'Horário', bottom: 'Capacidade' },
+            { top: 'Pix/Cartão', bottom: 'Webhook' },
+            { top: 'Agenda', bottom: 'Trinks' },
+          ],
+          active: 1,
+          footer: ['Constraint: EXCLUDE (GiST)', 'Reserva: 15 min'],
+        },
+      },
+      qaEcommerce: {
+        title: 'QA de e-commerce — Cupom & frete',
+        shortDesc: 'Validação de cupom de desconto e frete grátis, da documentação à automação',
+        status: 'Teste técnico',
+        metricBadge: '69 testes automatizados',
+        summary:
+          'Plano de teste, casos em Gherkin, sessões exploratórias, bugs reportados com evidências e automação de interface e API com Playwright no GitHub Actions.',
+        problem:
+          'Validar uma entrega a partir da documentação e dos critérios de aceite, cobrindo interface e API, e decidir com evidências se ela podia ir para produção.',
+        decisions: [
+          {
+            label: 'Cobertura',
+            text: '31 casos de teste em Gherkin derivados dos critérios de aceite, complementados por 9 sessões exploratórias.',
+          },
+          { label: 'Defeitos', text: '4 bugs reportados com passos, evidência e severidade — 2 deles de severidade alta.' },
+          { label: 'Automação', text: '69 testes de interface e API com Playwright, executados no GitHub Actions.' },
+        ],
+        metrics: [
+          { value: '31', label: 'casos em Gherkin' },
+          { value: '9', label: 'sessões exploratórias' },
+          { value: '4', label: 'bugs reportados' },
+          { value: '69', label: 'testes automatizados' },
+        ],
+        diagram: {
+          title: 'Ciclo de teste',
+          tag: 'UI + API',
+          nodes: [
+            { top: 'Critérios', bottom: 'Aceite' },
+            { top: 'Gherkin', bottom: '31 casos' },
+            { top: 'Playwright', bottom: '69 testes' },
+            { top: 'Bugs', bottom: '4 reportes' },
+          ],
+          active: 2,
+          footer: ['Severidade alta: 2', 'CI: GitHub Actions'],
+        },
+      },
+      appRh: {
+        title: 'Sistema de RH — Recrutamento',
+        shortDesc: 'Portal de vagas e candidatos com Java, Spring Boot e Spring Security',
+        status: 'Projeto de estudo',
+        metricBadge: 'CRUD + testes E2E',
+        summary:
+          'Portal centralizado de recrutamento e seleção: criar, editar e publicar vagas e acompanhar o fluxo de candidatos, com acesso controlado e testes automatizados com Selenium.',
+        problem:
+          'Organizar o processo seletivo em um só lugar, da abertura da vaga ao acompanhamento de cada candidato, com acesso restrito a quem administra.',
+        decisions: [
+          { label: 'Acesso', text: 'Autenticação e autorização com Spring Security.' },
+          { label: 'Domínio', text: 'CRUD completo de vagas e candidaturas organizado em camadas com Spring Boot.' },
+          { label: 'Qualidade', text: 'Fluxos principais cobertos por testes automatizados com Selenium.' },
+        ],
+        metrics: [
+          { value: 'CRUD', label: 'vagas e candidatos' },
+          { value: 'E2E', label: 'testes com Selenium' },
+        ],
+        diagram: {
+          title: 'Fluxo de recrutamento',
+          tag: 'Spring Security',
+          nodes: [
+            { top: 'Vaga', bottom: 'Cadastro' },
+            { top: 'Portal', bottom: 'Publicação' },
+            { top: 'Candidatos', bottom: 'Acompanhamento' },
+          ],
+          active: 1,
+          footer: ['Testes: Selenium', 'Java + Spring Boot'],
+        },
+      },
+    },
+  },
+  skills: {
+    eyebrow: 'Competências técnicas',
+    title: 'Stack & qualidade',
+    note: 'Ferramentas que uso em produção',
+    columns: [
+      {
+        label: 'Back end & dados',
+        tag: 'Core',
+        title: 'APIs, segurança & persistência',
+        text: 'APIs REST com regras de negócio, autenticação stateless e integrações de pagamento e agenda. Regras críticas garantidas pelo próprio banco.',
+        items: [
+          { name: 'Java 21 / Spring Boot', detail: 'JPA, Hibernate, OpenAPI' },
+          { name: 'Spring Security', detail: 'JWT, refresh token, BCrypt' },
+          { name: 'PostgreSQL & Flyway', detail: 'Constraints GiST, migrações' },
+          { name: 'Oracle SQL & MySQL', detail: 'Investigação N2, causa raiz' },
+        ],
+      },
+      {
+        label: 'Front end',
+        tag: 'UI/UX',
+        title: 'Interfaces tipadas & acessíveis',
+        text: 'Mais de 30 telas em produção sem biblioteca de UI, com estado de servidor em cache, renovação automática de sessão e foco em acessibilidade.',
+        items: [
+          { name: 'React 19 & TypeScript', detail: 'Hooks, componentes tipados' },
+          { name: 'Vite & React Router', detail: 'SPA, rotas protegidas' },
+          { name: 'TanStack Query', detail: 'Cache, sessão automática' },
+          { name: 'CSS Modules', detail: 'Design próprio, ARIA' },
+        ],
+      },
+      {
+        label: 'QA & entrega',
+        tag: 'QA',
+        title: 'Testes, CI/CD & deploy',
+        text: 'Testes do unitário ao end-to-end, pipelines a cada pull request e gestão de defeitos — experiência de QA aplicada no próprio código.',
+        items: [
+          { name: 'JUnit 5 & Testcontainers', detail: 'PostgreSQL real em Docker' },
+          { name: 'Playwright & Cypress', detail: 'E2E, regressão, Selenium' },
+          { name: 'GitHub Actions', detail: 'CI, Dependabot, Docker' },
+          { name: 'Postman & Jira', detail: 'Testes de API, TestRail' },
+        ],
+      },
+    ],
+    strip: [
+      {
+        label: 'Integrações em produção',
+        value: 'Mercado Pago · Asaas · Google Calendar API · Trinks · AWS SNS · Resend · Cloudinary · Webhooks',
+      },
+      { label: 'Infra & método', value: 'Docker · Maven · Railway · Scrum · Kanban' },
+      { label: 'Idiomas', value: 'Português nativo · Inglês B2 · Espanhol B1' },
     ],
   },
   about: {
     eyebrow: 'Perfil',
-    title: 'Sobre mim',
-    paragraph: [
-      { text: 'Sou desenvolvedor full stack com raízes em ' },
-      { text: 'Quality Assurance', tone: 'strong' },
-      { text: ', e construo ' },
-      { text: 'produtos digitais completos', tone: 'strong' },
-      { text: ', do modelo de dados à interface. No back end, desenvolvo APIs seguras com ' },
-      { text: 'Java e Spring Boot', tone: 'strong' },
-      { text: '; no front end, crio interfaces rápidas e acessíveis com ' },
-      { text: 'React e TypeScript', tone: 'strong' },
-      { text: '. A experiência em QA mudou meu jeito de programar: ' },
-      { text: 'testes automatizados e CI', tone: 'strong' },
-      { text: ' fazem parte do código desde o primeiro commit, porque software confiável é o que gera ' },
-      { text: 'resultado real para o negócio', tone: 'accent' },
-      { text: '.' },
-    ] as Segment[],
-  },
-  skills: {
-    eyebrow: 'Habilidades',
-    title: 'Competências técnicas',
-    description: 'Tecnologias que utilizo no desenvolvimento de aplicações, da modelagem de dados ao deploy.',
-    specialty: 'Especialidade',
-    backend: 'APIs REST, autenticação, regras de negócio e integrações com serviços externos.',
-    backendNote: {
-      before: 'Aplicado em produção no ',
-      after: ': integração com sistema de agenda, pagamentos e e-mails transacionais.',
-    },
-    backendArch:
-      'Familiarizado com as arquiteturas REST, MVC, BFF, SOFEA e Hexagonal e com padrões de projeto como Strategy e Adapter.',
-    frontend: 'Interfaces performáticas e tipadas',
-    a11y: 'Acessibilidade (ARIA)',
-    integrations: 'Integrações',
-    integrationsText: 'Pagamentos, agenda, notificações, imagens e e-mails transacionais.',
-    data: 'Bancos de dados',
-    devops: 'DevOps e CI/CD',
-    tools: 'Ferramentas e Ágil',
-    languages: 'Idiomas',
-    languageItems: [
-      { name: 'Português', level: 'Nativo' },
-      { name: 'Inglês', level: 'B2' },
-      { name: 'Espanhol', level: 'B1' },
+    title: 'Sobre Luis Borges',
+    paragraphs: [
+      'Comecei em Quality Assurance, validando entregas e investigando falhas antes da produção. Esse olhar mudou meu jeito de programar: escrevo o teste junto com a funcionalidade e coloco no banco as regras que não podem falhar.',
+      'Hoje desenvolvo de ponta a ponta — da API em Java e Spring Boot à interface em React — integrando pagamentos, agendas e webhooks em uma plataforma multi-filial em produção.',
     ],
-    qa: 'QA e testes',
-    qaText: 'Testes automatizados e manuais para entregar com segurança e evitar regressões.',
-    qaGroups: {
-      automation: 'Automação',
-      unit: 'Unitários e integração',
-      api: 'Testes de API',
-      manual: 'Testes manuais',
-    },
-    qaManual: ['Manual', 'Funcional', 'Regressão', 'Exploratório'],
-  },
-  project: {
-    eyebrow: 'Portfólio',
-    title: 'Projetos',
-    description: 'Projetos desenvolvidos e testados de ponta a ponta.',
-    challenge: 'Desafio',
-    solution: 'Solução',
-    tech: 'Tecnologias',
-    actions: {
-      visit: 'Acessar site',
-      caseStudy: 'Estudo de caso',
-      repository: 'Ver repositório',
-      bugs: 'Ver bugs',
-    },
-    /** Textos de cada card; as chaves batem com `id` em projects (src/data/site.ts). */
-    items: {
-      casaBali: {
-        meta: 'Aplicação web',
-        subtitle: 'Plataforma de agendamento online, vale-presente e pagamentos para uma rede de spas',
-        screenshot: 'Print do site',
-        challengeText:
-          'Digitalizar o processo de agendamento de uma rede de spas com múltiplas unidades, catálogo de serviços e horários sincronizados com o sistema de gestão já utilizado pela equipe.',
-        solutionItems: [
-          'Agendamento online por unidade',
-          'Venda de vale-presente e pagamentos',
-          'Notificações automáticas por e-mail',
-        ],
-      },
-      qaEcommerce: {
-        meta: 'Teste técnico de QA',
-        subtitle:
-          'Validação de uma entrega de cupom de desconto e frete grátis em uma loja virtual, da documentação à automação',
-        screenshot: 'Código da automação com Playwright',
-        challengeText:
-          'Validar uma entrega a partir da documentação e dos critérios de aceite, cobrindo interface e API, e decidir se ela podia ir para produção.',
-        solutionItems: [
-          '31 casos de teste em Gherkin e 9 sessões exploratórias',
-          '4 bugs reportados com evidências, 2 de severidade alta',
-          '69 testes automatizados de interface e API no GitHub Actions',
-        ],
-      },
-    },
-    more: 'Novos projetos em desenvolvimento',
-    follow: 'Acompanhe no GitHub',
+    timeline: [
+      { role: 'Service Desk N2', company: 'MáximaTech', period: '2026 — atual', current: true },
+      { role: 'Analista de QA', company: 'Facilita Vendas', period: '2025 — 2026', current: false },
+      { role: 'Estagiário de QA', company: 'MáximaTech', period: '2025', current: false },
+    ],
+    paramsTitle: 'Parâmetros',
+    params: [
+      { label: 'Localização', value: 'Goiânia, GO — Brasil' },
+      { label: 'Formação', value: 'Eng. de Software · UNIGOIÁS (2027)' },
+      { label: 'Idiomas', value: 'Português, Inglês B2, Espanhol B1' },
+      { label: 'Métodos', value: 'Scrum, Kanban, Jira' },
+    ],
+    repository: 'Repositório',
   },
   caseStudy: {
     metaTitle: 'Spa Casa Bali · Estudo de caso · Luis Borges',
@@ -161,8 +283,8 @@ const pt = {
     numbers: [
       { value: '2', label: 'unidades, cada uma com agenda, catálogo e preços próprios' },
       { value: '600+', label: 'testes automatizados, com PostgreSQL real via Testcontainers' },
-      { value: '36', label: 'migrações de banco versionadas com Flyway' },
-      { value: '5', label: 'integrações externas: pagamento, agendas, e-mail e imagens' },
+      { value: '37', label: 'migrações de banco versionadas com Flyway' },
+      { value: '6', label: 'integrações externas: pagamentos, agendas, e-mail e imagens' },
     ],
     context: {
       eyebrow: 'Contexto',
@@ -186,7 +308,7 @@ const pt = {
         },
         {
           title: 'Pagamento online',
-          text: 'Checkout pelo Mercado Pago, confirmação por webhook e estorno pela API do gateway, com fila manual como rede de segurança.',
+          text: 'Pix e cartão pelo Mercado Pago ou Asaas, confirmação por webhook e estorno pela API do gateway, com fila manual como rede de segurança.',
         },
         {
           title: 'Vale-presente e Club de Horas',
@@ -214,7 +336,8 @@ const pt = {
       integrationsLabel: 'Integrações',
       integrations: [
         { name: 'Mercado Pago', role: 'Pagamentos e estornos' },
-        { name: 'Trinks', role: 'Agenda do balcão' },
+        { name: 'Asaas', role: 'Pix e cartão por filial' },
+        { name: 'Trinks', role: 'Agenda do balcão, via AWS SNS' },
         { name: 'Google Agenda', role: 'Agenda por unidade' },
         { name: 'Resend', role: 'E-mails transacionais' },
         { name: 'Cloudinary', role: 'Imagens do catálogo' },
@@ -307,35 +430,15 @@ const pt = {
     },
   },
   contact: {
-    eyebrow: 'Contato',
-    titleA: 'Vamos trabalhar',
-    titleB: 'juntos?',
-    text: 'Estou disponível para oportunidades, parcerias e novos projetos. Entre em contato pelo e-mail ou pelos canais abaixo.',
-    blocks: [
-      {
-        title: 'Oportunidades profissionais',
-        text: 'Estou aberto a posições de desenvolvimento full stack, back end ou front end. Se sua empresa tem uma vaga alinhada ao meu perfil, será um prazer conversar.',
-      },
-      {
-        title: 'Networking',
-        text: 'Acredito na troca de conhecimento entre profissionais de tecnologia. Fique à vontade para se conectar comigo e acompanhar meu trabalho pelo LinkedIn.',
-      },
-      {
-        title: 'Projetos e parcerias',
-        text: 'Desenvolvo sistemas e aplicações web sob medida. Se você tem uma demanda, posso ajudar a transformá-la em um produto funcional e bem estruturado.',
-      },
-    ],
-    email: 'E-mail',
-    copy: 'Copiar',
-    copied: 'Copiado',
+    eyebrow: 'Iniciar conversa',
+    title: 'Vamos construir algo sólido',
+    text: 'Aberto a posições de desenvolvimento full stack, back end ou QA Automation, e a projetos sob medida.',
     copyEmail: 'Copiar e-mail',
-    emailCopied: 'E-mail copiado',
-    sendEmail: 'Enviar e-mail',
-    resumeMeta: 'PDF',
+    emailCopied: 'E-mail copiado!',
+    updated: 'Atualizado em',
+    updatedValue: 'dez 2026',
   },
   footer: {
-    role: 'Desenvolvedor Full Stack',
-    rights: 'Todos os direitos reservados.',
     backToTop: 'Voltar ao topo',
   },
 };
@@ -344,7 +447,7 @@ export type Dictionary = typeof pt;
 
 const en: Dictionary = {
   meta: {
-    title: 'Luis Borges · Full Stack Developer',
+    title: 'Luis Borges · Full Stack Developer & QA',
   },
   a11y: {
     skip: 'Skip to content',
@@ -355,130 +458,259 @@ const en: Dictionary = {
     closeMenu: 'Close menu',
     newTab: '(opens in a new tab)',
     resumeIn: 'Download resume in',
+    localTime: 'Local time in Goiânia',
   },
   nav: {
-    home: 'Home',
-    about: 'About',
-    skills: 'Skills',
     projects: 'Projects',
+    skills: 'Stack',
+    about: 'About',
     contact: 'Contact',
   },
-  resume: 'Résumé',
-  hero: {
-    role: 'Full Stack Developer',
-    qa: 'QA Automation',
-    lead: [
-      { text: 'I build web applications end to end, from ' },
-      { text: 'Java and Spring Boot', tone: 'strong' },
-      { text: ' APIs to ' },
-      { text: 'React and TypeScript', tone: 'strong' },
-      { text: ' interfaces, and look after quality with ' },
-      { text: 'automated tests', tone: 'strong' },
-      { text: ' at every step, from the first commit to production.' },
-    ],
-    cta: 'View projects',
+  resume: 'Resume',
+  header: {
+    tagline: 'Full Stack & QA',
     available: 'Open to opportunities',
-    localTime: 'Local time',
-    location: 'Goiás, Brazil',
-    featured: 'Featured project',
-    stats: [
-      { value: '600+', label: 'automated tests' },
-      { value: '5', label: 'external integrations' },
-      { value: '2', label: 'locations in production' },
+    availableShort: 'Available',
+  },
+  hero: {
+    eyebrow: 'Full Stack & QA',
+    location: 'Goiânia, GO — Brazil',
+    titleLines: ['Full stack', 'development &', 'software', 'quality'],
+    lead: 'Full-stack developer with a background in QA. I build Java and Spring Boot APIs and React and TypeScript front ends, backed by automated tests and CI from the first commit to production.',
+    stackLabel: 'Main stack',
+    stackValue: 'Java, Spring Boot, React & TypeScript',
+    cta: 'See projects',
+    panel: {
+      title: 'Spa Casa Bali · In production',
+      caseStudy: 'Case study',
+      quality: 'Quality & delivery',
+      ci: 'CI on every pull request',
+      stats: [
+        { value: '600+', label: 'automated tests' },
+        { value: '37', label: 'Flyway migrations' },
+        { value: '2', label: 'live locations' },
+      ],
+      testsLabel: 'Tests',
+      testsValue: 'JUnit 5 + Testcontainers',
+      dbLabel: 'Database',
+      dbValue: 'Real PostgreSQL',
+      architecture: 'Architecture',
+      integrationsCount: '7 integrations',
+      layers: [
+        { label: 'Front end', value: 'React 19' },
+        { label: 'REST API', value: 'Spring Boot' },
+        { label: 'Data', value: 'PostgreSQL' },
+      ],
+    },
+  },
+  project: {
+    eyebrow: 'Selected projects',
+    title: 'Project index',
+    hint: 'Hover to preview · click to open the case study',
+    details: 'Details',
+    viewCase: 'View case study',
+    caseLabel: 'Case study',
+    close: 'Esc / Close',
+    closeLabel: 'Close case study',
+    backToIndex: 'Back to index',
+    screenshot: 'Screenshot',
+    sections: {
+      context: 'Context & challenge',
+      decisions: 'Technical decisions',
+      stack: 'Stack & infrastructure',
+    },
+    actions: {
+      visit: 'Visit site',
+      caseStudy: 'Full case study',
+      repository: 'View repository',
+      bugs: 'View bug reports',
+    },
+    items: {
+      casaBali: {
+        title: 'Spa Casa Bali — Online booking',
+        shortDesc: 'Booking, payments and gift cards for a spa chain with multiple locations',
+        status: 'In production',
+        metricBadge: '600+ tests in CI',
+        summary:
+          'REST API in Java 21 + Spring Boot and a React 19 + TypeScript site with an admin panel: booking based on real availability, cart, online payment (Pix and card) and gift cards.',
+        problem:
+          'The chain already managed the front-desk schedule in Trinks and Google Calendar. The site had to sell time slots and gift cards online, with catalog and prices per location, without ever selling a slot that was already taken.',
+        decisions: [
+          {
+            label: 'Payments',
+            text: 'Mercado Pago and Asaas behind a common gateway interface, with idempotent confirmation and refund webhooks and credentials isolated per location.',
+          },
+          {
+            label: 'Concurrency',
+            text: 'PostgreSQL exclusion constraints (GiST) prevent overlapping bookings even under simultaneous requests; schema versioned with Flyway.',
+          },
+          {
+            label: 'Scheduling',
+            text: 'Sync with Google Calendar and Trinks, with events delivered via AWS SNS and verified by signature.',
+          },
+          {
+            label: 'Security',
+            text: 'Stateless authentication with JWT, refresh token rotation, BCrypt hashing and brute-force protection.',
+          },
+        ],
+        metrics: [
+          { value: '600+', label: 'automated tests' },
+          { value: '37', label: 'Flyway migrations' },
+          { value: '30+', label: 'React screens' },
+          { value: '2', label: 'live locations' },
+        ],
+        diagram: {
+          title: 'Booking flow',
+          tag: 'No double booking',
+          nodes: [
+            { top: 'Location', bottom: 'Catalog' },
+            { top: 'Time slot', bottom: 'Capacity' },
+            { top: 'Pix/Card', bottom: 'Webhook' },
+            { top: 'Calendar', bottom: 'Trinks' },
+          ],
+          active: 1,
+          footer: ['Constraint: EXCLUDE (GiST)', 'Hold: 15 min'],
+        },
+      },
+      qaEcommerce: {
+        title: 'E-commerce QA — Coupon & shipping',
+        shortDesc: 'Validation of a discount coupon and free shipping, from documentation to automation',
+        status: 'Technical assessment',
+        metricBadge: '69 automated tests',
+        summary:
+          'Test plan, Gherkin test cases, exploratory sessions, bug reports with evidence, and UI and API automation with Playwright on GitHub Actions.',
+        problem:
+          'Validate a feature against its documentation and acceptance criteria, covering both UI and API, and decide, based on evidence, whether it was ready for production.',
+        decisions: [
+          {
+            label: 'Coverage',
+            text: '31 Gherkin test cases derived from the acceptance criteria, complemented by 9 exploratory sessions.',
+          },
+          { label: 'Defects', text: '4 bugs reported with steps, evidence and severity — 2 of them high severity.' },
+          { label: 'Automation', text: '69 UI and API tests with Playwright, running on GitHub Actions.' },
+        ],
+        metrics: [
+          { value: '31', label: 'Gherkin cases' },
+          { value: '9', label: 'exploratory sessions' },
+          { value: '4', label: 'bugs reported' },
+          { value: '69', label: 'automated tests' },
+        ],
+        diagram: {
+          title: 'Test cycle',
+          tag: 'UI + API',
+          nodes: [
+            { top: 'Acceptance', bottom: 'Criteria' },
+            { top: 'Gherkin', bottom: '31 cases' },
+            { top: 'Playwright', bottom: '69 tests' },
+            { top: 'Bugs', bottom: '4 reports' },
+          ],
+          active: 2,
+          footer: ['High severity: 2', 'CI: GitHub Actions'],
+        },
+      },
+      appRh: {
+        title: 'HR System — Recruitment',
+        shortDesc: 'Job openings and applicant portal built with Java, Spring Boot and Spring Security',
+        status: 'Learning project',
+        metricBadge: 'CRUD + E2E tests',
+        summary:
+          'Central recruitment portal: create, edit and publish job openings and track the applicant pipeline, with access control and automated Selenium tests.',
+        problem:
+          'Bring the hiring process into one place, from opening a position to tracking each applicant, with access restricted to administrators.',
+        decisions: [
+          { label: 'Access', text: 'Authentication and authorization with Spring Security.' },
+          { label: 'Domain', text: 'Full CRUD for openings and applications, organized in layers with Spring Boot.' },
+          { label: 'Quality', text: 'Main flows covered by automated Selenium tests.' },
+        ],
+        metrics: [
+          { value: 'CRUD', label: 'openings and applicants' },
+          { value: 'E2E', label: 'Selenium tests' },
+        ],
+        diagram: {
+          title: 'Recruitment flow',
+          tag: 'Spring Security',
+          nodes: [
+            { top: 'Opening', bottom: 'Creation' },
+            { top: 'Portal', bottom: 'Publishing' },
+            { top: 'Applicants', bottom: 'Tracking' },
+          ],
+          active: 1,
+          footer: ['Tests: Selenium', 'Java + Spring Boot'],
+        },
+      },
+    },
+  },
+  skills: {
+    eyebrow: 'Technical skills',
+    title: 'Stack & quality',
+    note: 'Tools I use in production',
+    columns: [
+      {
+        label: 'Back end & data',
+        tag: 'Core',
+        title: 'APIs, security & persistence',
+        text: 'REST APIs with business rules, stateless authentication, and payment and scheduling integrations. Critical rules are enforced at the database level.',
+        items: [
+          { name: 'Java 21 / Spring Boot', detail: 'JPA, Hibernate, OpenAPI' },
+          { name: 'Spring Security', detail: 'JWT, refresh token, BCrypt' },
+          { name: 'PostgreSQL & Flyway', detail: 'GiST constraints, migrations' },
+          { name: 'Oracle SQL & MySQL', detail: 'L2 support, root cause analysis' },
+        ],
+      },
+      {
+        label: 'Front end',
+        tag: 'UI/UX',
+        title: 'Typed & accessible interfaces',
+        text: 'Over 30 production screens built without a component library, with cached server state, automatic session renewal and a focus on accessibility.',
+        items: [
+          { name: 'React 19 & TypeScript', detail: 'Hooks, typed components' },
+          { name: 'Vite & React Router', detail: 'SPA, protected routes' },
+          { name: 'TanStack Query', detail: 'Caching, session renewal' },
+          { name: 'CSS Modules', detail: 'Custom design, ARIA' },
+        ],
+      },
+      {
+        label: 'QA & delivery',
+        tag: 'QA',
+        title: 'Testing, CI/CD & deployment',
+        text: 'Unit to end-to-end tests, pipelines on every pull request, and defect management — QA experience applied to my own code.',
+        items: [
+          { name: 'JUnit 5 & Testcontainers', detail: 'Real PostgreSQL in Docker' },
+          { name: 'Playwright & Cypress', detail: 'E2E, regression, Selenium' },
+          { name: 'GitHub Actions', detail: 'CI, Dependabot, Docker' },
+          { name: 'Postman & Jira', detail: 'API testing, TestRail' },
+        ],
+      },
+    ],
+    strip: [
+      {
+        label: 'Integrations in production',
+        value: 'Mercado Pago · Asaas · Google Calendar API · Trinks · AWS SNS · Resend · Cloudinary · Webhooks',
+      },
+      { label: 'Infra & methods', value: 'Docker · Maven · Railway · Scrum · Kanban' },
+      { label: 'Languages', value: 'Portuguese (native) · English B2 · Spanish B1' },
     ],
   },
   about: {
     eyebrow: 'Profile',
-    title: 'About me',
-    paragraph: [
-      { text: "I'm a full stack developer with roots in " },
-      { text: 'Quality Assurance', tone: 'strong' },
-      { text: ', and I build ' },
-      { text: 'complete digital products', tone: 'strong' },
-      { text: ', from the data model to the interface. On the back end, I develop secure APIs with ' },
-      { text: 'Java and Spring Boot', tone: 'strong' },
-      { text: '; on the front end, I create fast, accessible interfaces with ' },
-      { text: 'React and TypeScript', tone: 'strong' },
-      { text: '. My QA background changed the way I code: ' },
-      { text: 'automated tests and CI', tone: 'strong' },
-      { text: ' are part of the codebase from the very first commit, because reliable software is what delivers ' },
-      { text: 'real business results', tone: 'accent' },
-      { text: '.' },
+    title: 'About Luis Borges',
+    paragraphs: [
+      'I started in Quality Assurance, validating releases and investigating failures before they reached production. That shaped the way I write code: I write tests alongside each feature and enforce critical rules in the database.',
+      'Today I work end to end — from the Java and Spring Boot API to the React interface — integrating payments, calendars and webhooks on a multi-location platform in production.',
     ],
-  },
-  skills: {
-    eyebrow: 'Skills',
-    title: 'Technical skills',
-    description: 'The technologies I use to build applications, from data modeling to deployment.',
-    specialty: 'Specialty',
-    backend: 'REST APIs, authentication, business rules and integrations with external services.',
-    backendNote: {
-      before: 'Used in production at ',
-      after: ': scheduling system integration, payments and transactional emails.',
-    },
-    backendArch:
-      'Familiar with REST, MVC, BFF, SOFEA and Hexagonal architectures, and design patterns such as Strategy and Adapter.',
-    frontend: 'Fast, type-safe interfaces',
-    a11y: 'Accessibility (ARIA)',
-    integrations: 'Integrations',
-    integrationsText: 'Payments, scheduling, notifications, images and transactional email.',
-    data: 'Databases',
-    devops: 'DevOps & CI/CD',
-    tools: 'Tools & Agile',
-    languages: 'Languages',
-    languageItems: [
-      { name: 'Portuguese', level: 'Native' },
-      { name: 'English', level: 'B2' },
-      { name: 'Spanish', level: 'B1' },
+    timeline: [
+      { role: 'Service Desk (L2)', company: 'MáximaTech', period: '2026 — present', current: true },
+      { role: 'QA Analyst', company: 'Facilita Vendas', period: '2025 — 2026', current: false },
+      { role: 'QA Intern', company: 'MáximaTech', period: '2025', current: false },
     ],
-    qa: 'QA & Testing',
-    qaText: 'Automated and manual testing to ship with confidence and catch regressions.',
-    qaGroups: {
-      automation: 'Automation',
-      unit: 'Unit & integration',
-      api: 'API testing',
-      manual: 'Manual testing',
-    },
-    qaManual: ['Manual', 'Functional', 'Regression', 'Exploratory'],
-  },
-  project: {
-    eyebrow: 'Portfolio',
-    title: 'Projects',
-    description: 'Projects built and tested end to end.',
-    challenge: 'Challenge',
-    solution: 'Solution',
-    tech: 'Technologies',
-    actions: {
-      visit: 'Visit site',
-      caseStudy: 'Case study',
-      repository: 'View repository',
-      bugs: 'View bugs',
-    },
-    items: {
-      casaBali: {
-        meta: 'Web application',
-        subtitle: 'Online booking, gift card and payment platform for a spa chain',
-        screenshot: 'Site screenshot',
-        challengeText:
-          'Bring the booking process of a multi-location spa chain online, with a service catalog and time slots synced with the management system the team already used.',
-        solutionItems: ['Online booking by location', 'Gift card sales and payments', 'Automated email notifications'],
-      },
-      qaEcommerce: {
-        meta: 'QA technical assessment',
-        subtitle:
-          'Validation of a discount coupon and free shipping release in an online store, from documentation to automation',
-        screenshot: 'Playwright automation code',
-        challengeText:
-          'Validate a release against its documentation and acceptance criteria, covering both UI and API, and decide whether it was ready for production.',
-        solutionItems: [
-          '31 Gherkin test cases and 9 exploratory sessions',
-          '4 bugs reported with evidence, 2 high severity',
-          '69 automated UI and API tests on GitHub Actions',
-        ],
-      },
-    },
-    more: 'New projects in progress',
-    follow: 'Follow along on GitHub',
+    paramsTitle: 'At a glance',
+    params: [
+      { label: 'Location', value: 'Goiânia, GO — Brazil' },
+      { label: 'Education', value: 'Software Engineering · UNIGOIÁS (2027)' },
+      { label: 'Languages', value: 'Portuguese, English B2, Spanish B1' },
+      { label: 'Methodologies', value: 'Scrum, Kanban, Jira' },
+    ],
+    repository: 'Repository',
   },
   caseStudy: {
     metaTitle: 'Spa Casa Bali · Case study · Luis Borges',
@@ -487,23 +719,23 @@ const en: Dictionary = {
     intro:
       'Online booking, payment and gift card platform for a spa chain, built end to end and live in production since 2026.',
     facts: [
-      { label: 'Role', value: 'Full stack development' },
+      { label: 'Role', value: 'Full-stack development' },
       { label: 'Scope', value: 'Product, API, front end and deployment' },
       { label: 'Year', value: '2026' },
       { label: 'Status', value: 'Live in production' },
     ],
     numbers: [
       { value: '2', label: 'locations, each with its own schedule, catalog and prices' },
-      { value: '600+', label: 'automated tests, running against real PostgreSQL via Testcontainers' },
-      { value: '36', label: 'versioned database migrations with Flyway' },
-      { value: '5', label: 'external integrations: payments, calendars, email and images' },
+      { value: '600+', label: 'automated tests, running against a real PostgreSQL database via Testcontainers' },
+      { value: '37', label: 'versioned database migrations with Flyway' },
+      { value: '6', label: 'external integrations: payments, calendars, email and images' },
     ],
     context: {
       eyebrow: 'Context',
       title: 'The starting point',
       paragraphs: [
-        'Casa Bali is a spa chain with locations in Goiânia and Santos, Brazil. The team already managed the front desk schedule in tools like Trinks and Google Calendar, and the website had to sell time slots without conflicting with that workflow.',
-        'The goal was to let customers pick a location, browse the catalog with that location’s prices, book a slot that is actually free and pay online, as well as buy gift cards and hour packages.',
+        'Casa Bali is a spa chain with locations in Goiânia and Santos, Brazil. The team already managed the front-desk schedule in tools like Trinks and Google Calendar, and the website had to sell time slots without conflicting with that workflow.',
+        'The goal was to let customers pick a location, browse the catalog with that location’s prices, book a slot that is actually available and pay online, as well as buy gift cards and hour packages.',
       ],
     },
     features: {
@@ -512,15 +744,15 @@ const en: Dictionary = {
       items: [
         {
           title: 'Catalog by location',
-          text: 'Services, packages and Day Spa experiences grouped by category, with search, price and duration filters, and the selected location’s prices.',
+          text: 'Services, packages and Day Spa experiences grouped by category, with search and price and duration filters, showing the selected location’s prices.',
         },
         {
           title: 'Booking with real availability',
-          text: 'Time slots calculated from each location’s capacity and the front desk schedule, with no risk of double booking.',
+          text: 'Time slots calculated from each location’s capacity and the front-desk schedule, with no risk of double booking.',
         },
         {
           title: 'Online payments',
-          text: 'Mercado Pago checkout, webhook confirmation and refunds through the gateway API, with a manual queue as a safety net.',
+          text: 'Pix and card payments via Mercado Pago or Asaas, confirmed by webhook, with refunds through the gateway API and a manual queue as a fallback.',
         },
         {
           title: 'Gift cards and Club de Horas',
@@ -532,7 +764,7 @@ const en: Dictionary = {
         },
         {
           title: 'Admin panel',
-          text: 'Daily schedule, gift card redemption and capacity windows for each location, with no need for technical support.',
+          text: 'Daily schedule, gift card redemption and capacity windows for each location, managed by the team without technical support.',
         },
       ],
     },
@@ -548,7 +780,8 @@ const en: Dictionary = {
       integrationsLabel: 'Integrations',
       integrations: [
         { name: 'Mercado Pago', role: 'Payments and refunds' },
-        { name: 'Trinks', role: 'Front desk schedule' },
+        { name: 'Asaas', role: 'Pix and card per location' },
+        { name: 'Trinks', role: 'Front-desk schedule, via AWS SNS' },
         { name: 'Google Calendar', role: 'Per-location calendar' },
         { name: 'Resend', role: 'Transactional email' },
         { name: 'Cloudinary', role: 'Catalog images' },
@@ -557,7 +790,7 @@ const en: Dictionary = {
     },
     challenges: {
       eyebrow: 'Technical challenges',
-      title: 'Problems that took more than CRUD',
+      title: 'Problems that went beyond CRUD',
       problemLabel: 'Problem',
       solutionLabel: 'Solution',
       items: [
@@ -567,21 +800,21 @@ const en: Dictionary = {
           problem:
             'Returning from checkout does not mean the payment was approved. On top of that, Mercado Pago uses one identifier for the charge and another for the payment, and mixing them up raises no error: paid bookings simply stayed pending.',
           solution:
-            'Confirmation comes only from the webhook, which finds the charge through our own reference, saved before the charge is created in the same transaction. The booking holds the slot for 15 minutes, and the UI treats "pending" as "awaiting confirmation", not as a failure.',
+            'Confirmation comes only from the webhook, which looks up the charge by our own reference, saved in the same transaction before the charge is created. The booking holds the slot for 15 minutes, and the UI treats "pending" as "awaiting confirmation", not as a failure.',
         },
         {
           tag: 'Integration',
-          title: 'A synced schedule without burning the quota',
+          title: 'A synced schedule without exhausting the API quota',
           problem:
-            'The site checks the front desk schedule (Trinks) so it never sells a taken slot, but that API has a quota of 5,000 requests per month. A bot cycling through dates could exhaust it in a few hours.',
+            'The site checks the front-desk schedule (Trinks) so it never sells a taken slot, but that API has a quota of 5,000 requests per month. A bot cycling through dates could exhaust it in a few hours.',
           solution:
-            'Three layers of protection: a daily query budget per location, a limit of 30 queries per minute per IP and a one-hour cache for distant dates. The behavior was verified in production, returning 429 with Retry-After.',
+            'Three layers of protection: a daily query budget per location, a limit of 30 queries per minute per IP, and a one-hour cache for dates further out. Verified in production: excess requests receive a 429 with a Retry-After header.',
         },
         {
           tag: 'Security',
           title: 'Sessions with single-use refresh tokens',
           problem:
-            'Every session refresh issues a new refresh token, and presenting a used token again is treated as theft, which kills the session. When several requests expired at once, the site itself could log the user out.',
+            'Every session refresh issues a new refresh token, and presenting a used token again is treated as theft, which revokes the session. When several requests expired at once, the site itself could log the user out.',
           solution:
             'Token rotation with reuse detection on the API and, on the front end, an HTTP client that serializes refreshes: only one runs at a time, and the other requests wait for the new token.',
         },
@@ -591,7 +824,7 @@ const en: Dictionary = {
           problem:
             'Each location sets how many appointments can run at the same time in each time window, and a service can only be offered if it fits entirely inside the window. Under concurrency, checking this in code alone is not enough.',
           solution:
-            'Slot calculation respects each service’s duration, and PostgreSQL EXCLUDE constraints prevent overlapping windows and simultaneous bookings on the same slot. That is why integration tests run against real PostgreSQL with Testcontainers.',
+            'Slot calculation accounts for each service’s duration, and PostgreSQL EXCLUDE constraints prevent overlapping windows and simultaneous bookings on the same slot. That is why integration tests run against a real PostgreSQL database with Testcontainers.',
         },
       ],
     },
@@ -601,7 +834,7 @@ const en: Dictionary = {
       items: [
         {
           title: 'Automated tests',
-          text: 'Over 600 JUnit tests, including integration tests against real PostgreSQL with Testcontainers.',
+          text: 'Over 600 JUnit tests, including integration tests against a real PostgreSQL database with Testcontainers.',
         },
         {
           title: 'Continuous integration',
@@ -627,11 +860,11 @@ const en: Dictionary = {
     },
     learnings: {
       eyebrow: 'Takeaways',
-      title: 'What I take from this project',
+      title: 'What I learned from this project',
       items: [
         'Third-party integrations must be validated with real data: the most serious payment bugs only showed up with the first real notification.',
         'Critical rules belong in the database: constraints prevent inconsistencies that code alone cannot guarantee under concurrency.',
-        'Protecting limited resources is part of the product: without the quota protection, the site could go weeks without seeing the front desk schedule.',
+        'Protecting limited resources is part of the product: without quota protection, the site could lose access to the front-desk schedule for weeks.',
       ],
     },
     cta: {
@@ -641,35 +874,15 @@ const en: Dictionary = {
     },
   },
   contact: {
-    eyebrow: 'Contact',
-    titleA: "Let's work",
-    titleB: 'together?',
-    text: "I'm available for job opportunities, partnerships and new projects. Reach out by email or through the channels below.",
-    blocks: [
-      {
-        title: 'Job opportunities',
-        text: "I'm open to full stack, back end or front end development roles. If your company has a position that matches my profile, I'd be glad to talk.",
-      },
-      {
-        title: 'Networking',
-        text: 'I believe in sharing knowledge among tech professionals. Feel free to connect with me and follow my work on LinkedIn.',
-      },
-      {
-        title: 'Projects and partnerships',
-        text: 'I build custom systems and web applications. If you have a need, I can help turn it into a functional, well-structured product.',
-      },
-    ],
-    email: 'Email',
-    copy: 'Copy',
-    copied: 'Copied',
+    eyebrow: 'Start a conversation',
+    title: "Let's build something solid",
+    text: 'Open to full-stack, back-end and QA automation roles, as well as freelance projects.',
     copyEmail: 'Copy email',
-    emailCopied: 'Email copied',
-    sendEmail: 'Send email',
-    resumeMeta: 'PDF',
+    emailCopied: 'Email copied!',
+    updated: 'Updated',
+    updatedValue: 'Dec 2026',
   },
   footer: {
-    role: 'Full Stack Developer',
-    rights: 'All rights reserved.',
     backToTop: 'Back to top',
   },
 };

@@ -1,109 +1,105 @@
-import { DevicePreview } from '../components/DevicePreview';
-import { Icon } from '../components/Icon';
+import { useCallback, useState } from 'react';
+import { CaseDrawer } from '../components/CaseDrawer';
+import { ProjectDiagram } from '../components/ProjectDiagram';
 import { Reveal } from '../components/Reveal';
 import { SectionHeading } from '../components/SectionHeading';
-import { profile, projects } from '../data/site';
+import { pad, projects } from '../data/site';
 import { useI18n } from '../i18n/LanguageProvider';
 import styles from './Project.module.css';
 
+/** Índice de projetos: lista editorial à direita, prévia esquemática à esquerda e painel com o estudo de caso. */
 export function Project() {
   const { t } = useI18n();
+  const [active, setActive] = useState(0);
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const close = useCallback(() => setOpenIndex(null), []);
+
+  const current = projects[active];
+  const text = t.project.items[current.id];
 
   return (
-    <section id="projetos" className={styles.projects} aria-labelledby="projetos-titulo">
+    <section id="projetos" className={styles.section} aria-labelledby="projetos-titulo">
       <div className="container">
         <SectionHeading
           id="projetos-titulo"
+          index={1}
           eyebrow={t.project.eyebrow}
           title={t.project.title}
-          description={t.project.description}
+          note={`[${t.project.hint}]`}
         />
 
-        <div className={styles.cards}>
-          {projects.map((project) => {
-            const text = t.project.items[project.id];
-            const headingId = `projeto-${project.id}`;
-            return (
-              <Reveal key={project.id}>
-                <article className={styles.card} aria-labelledby={headingId}>
-                  <header className={styles.top}>
-                    <div>
-                      <p className={styles.meta}>
-                        {text.meta} · {project.year}
-                      </p>
-                      <h3 id={headingId} className={styles.name}>
-                        {project.name}
-                      </h3>
-                      <p className={styles.subtitle}>{text.subtitle}</p>
-                    </div>
-                    <div className={styles.links}>
-                      {project.actions.map((action) => (
-                        <a
-                          key={action.label}
-                          href={action.href}
-                          className={`btn btn-${action.variant} btn-sm`}
-                          {...(action.external && { target: '_blank', rel: 'noreferrer' })}
-                        >
-                          {action.variant === 'primary' && <Icon name="arrowUpRight" size={18} strokeWidth={2} />}
-                          {t.project.actions[action.label]}
-                          {action.external && <span className="sr-only">{t.a11y.newTab}</span>}
-                        </a>
-                      ))}
-                    </div>
-                  </header>
+        <div className={styles.grid}>
+          <Reveal className={styles.previewCol}>
+            <div className={`crosshair ${styles.preview}`} aria-live="polite">
+              <div className={styles.previewHead}>
+                <span className={styles.previewCode}>
+                  {pad(active + 1)} / {text.title.split(' — ')[0]}
+                </span>
+                <span className={styles.badge}>{text.metricBadge}</span>
+              </div>
+              <ProjectDiagram diagram={text.diagram} />
+              <p className={styles.summary}>{text.summary}</p>
+              <div className={styles.previewFoot}>
+                <ul className={styles.stack}>
+                  {current.stack.map((tech) => (
+                    <li key={tech} className="chip">
+                      {tech}
+                    </li>
+                  ))}
+                </ul>
+                <button type="button" className={styles.details} onClick={() => setOpenIndex(active)}>
+                  {t.project.details} →
+                </button>
+              </div>
+            </div>
+          </Reveal>
 
-                  <DevicePreview
-                    domain={project.domain}
-                    desktop={project.screenshots.desktop}
-                    mobile={project.screenshots.mobile}
-                    label={text.screenshot}
-                  />
-
-                  <div className={styles.details}>
-                    <div className={styles.detail}>
-                      <h4 className={styles.label}>{t.project.challenge}</h4>
-                      <p className={styles.detailText}>{text.challengeText}</p>
-                    </div>
-                    <div className={styles.detail}>
-                      <h4 className={styles.label}>{t.project.solution}</h4>
-                      <ul className={styles.list}>
-                        {text.solutionItems.map((item) => (
-                          <li key={item}>
-                            <Icon name="check" size={16} strokeWidth={2.4} className={styles.check} />
-                            {item}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                    <div className={styles.detail}>
-                      <h4 className={styles.label}>{t.project.tech}</h4>
-                      <ul className={styles.stack}>
-                        {project.stack.map((name) => (
-                          <li key={name} className="chip chip-round">
-                            {name}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-                </article>
-              </Reveal>
-            );
-          })}
+          <Reveal className={styles.listCol}>
+            <ol className={styles.list}>
+              {projects.map((project, i) => {
+                const item = t.project.items[project.id];
+                const isActive = i === active;
+                return (
+                  <li key={project.id}>
+                    <button
+                      type="button"
+                      className={`${styles.row} ${isActive ? styles.rowActive : ''}`}
+                      aria-current={isActive ? 'true' : undefined}
+                      onMouseEnter={() => setActive(i)}
+                      onFocus={() => setActive(i)}
+                      onClick={() => {
+                        setActive(i);
+                        setOpenIndex(i);
+                      }}
+                    >
+                      <span className={styles.rowBar} aria-hidden="true" />
+                      <span className={styles.rowMain}>
+                        <span className={styles.rowIndex}>{pad(i + 1)}</span>
+                        <span>
+                          <span className={`display ${styles.rowTitle}`}>{item.title}</span>
+                          <span className={styles.rowDesc}>{item.shortDesc}</span>
+                        </span>
+                      </span>
+                      <span className={styles.rowMeta}>
+                        <span className={styles.rowYear}>[{project.year}]</span>
+                        <span className={styles.rowCta}>
+                          {t.project.viewCase} <span className={styles.arrow}>→</span>
+                        </span>
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ol>
+          </Reveal>
         </div>
-
-        <Reveal className={styles.more}>
-          <p className={styles.moreText}>
-            <span className={styles.blinkDot} aria-hidden="true" />
-            {t.project.more}
-          </p>
-          <a href={profile.github} className={styles.moreLink} target="_blank" rel="noreferrer">
-            {t.project.follow}
-            <Icon name="arrowUpRight" size={16} strokeWidth={2} />
-            <span className="sr-only">{t.a11y.newTab}</span>
-          </a>
-        </Reveal>
       </div>
+
+      <CaseDrawer
+        project={openIndex === null ? null : projects[openIndex]}
+        index={openIndex ?? 0}
+        onClose={close}
+      />
     </section>
   );
 }

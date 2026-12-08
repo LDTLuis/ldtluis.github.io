@@ -1,30 +1,32 @@
+import type { ReactNode } from 'react';
+import { pad } from '../data/site';
 import { Reveal } from './Reveal';
 import styles from './SectionHeading.module.css';
 
 type SectionHeadingProps = {
+  /** id do <h2>, para o aria-labelledby da seção. */
   id: string;
+  /** Número da seção: vira "01 /", "02 /"... */
+  index: number;
   eyebrow: string;
-  title: string;
-  description?: string;
-  align?: 'left' | 'center';
+  title: ReactNode;
+  /** Texto curto à direita do título. */
+  note?: string;
 };
 
-export function SectionHeading({ id, eyebrow, title, description, align = 'left' }: SectionHeadingProps) {
-  const centered = align === 'center';
-
+/** Cabeçalho de seção: "01 / RÓTULO", título em caixa alta e nota técnica à direita. */
+export function SectionHeading({ id, index, eyebrow, title, note }: SectionHeadingProps) {
   return (
-    <Reveal className={`${styles.heading} ${centered ? styles.center : ''}`}>
-      <div className={styles.titles}>
+    <Reveal className={styles.heading}>
+      <div>
         <p className={styles.eyebrow}>
-          <span className={styles.bar} aria-hidden="true" />
-          {eyebrow}
-          {centered && <span className={styles.bar} aria-hidden="true" />}
+          {pad(index)} / {eyebrow}
         </p>
-        <h2 id={id} className={styles.title}>
+        <h2 id={id} className={`display ${styles.title}`}>
           {title}
         </h2>
       </div>
-      {description && <p className={styles.description}>{description}</p>}
+      {note && <p className={styles.note}>{note}</p>}
     </Reveal>
   );
 }

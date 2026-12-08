@@ -1,69 +1,28 @@
 .switch {
   display: flex;
-  align-items: center;
-  gap: 2px;
-  height: 48px;
-  padding: 4px;
-  border: 1px solid var(--line-3);
-  border-radius: 12px;
-  background: rgba(13, 14, 15, 0.75);
-}
-
-.globe {
-  display: flex;
-  padding: 0 8px 0 6px;
-  color: var(--subtle);
+  border: 1px solid var(--line-strong);
 }
 
 .option {
-  position: relative;
-  isolation: isolate;
-  height: 38px;
-  min-width: 44px;
-  padding: 0 10px;
-  border: 0;
-  border-radius: 9px;
-  background: none;
-  font-size: 13px;
-  font-weight: 700;
+  min-width: 32px;
+  height: 26px;
+  padding: 0 8px;
+  font-family: var(--font-mono);
+  font-size: 10px;
   letter-spacing: 0.06em;
   color: var(--muted);
-  cursor: pointer;
-  transition: color 0.2s ease;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
 }
 
 .selected {
-  color: var(--accent-ink);
-}
-
-.indicator {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: 9px;
-  background: var(--accent);
+  background: var(--surface);
+  color: var(--text);
 }
 
 @media (hover: hover) {
   .option:not(.selected):hover {
     color: var(--text);
-  }
-}
-
-@media (max-width: 1023px) {
-  .switch {
-    height: 44px;
-    padding: 3px;
-  }
-
-  .globe {
-    display: none;
-  }
-
-  .option {
-    height: 36px;
-    min-width: 40px;
-    padding: 0 8px;
-    font-size: 12px;
   }
 }

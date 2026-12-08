@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 
 /** Devolve o id da seção que está cruzando o meio da tela. */
 export function useActiveSection(ids: readonly string[]): string {
-  const [active, setActive] = useState(ids[0] ?? '');
+  const [active, setActive] = useState('');
 
   useEffect(() => {
     const elements = ids

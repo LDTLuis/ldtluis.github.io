@@ -1,16 +1,7 @@
-import {
-  motion,
-  useMotionValue,
-  useReducedMotion,
-  useSpring,
-  useTransform,
-  type Variants,
-} from 'motion/react';
-import type { PointerEvent } from 'react';
-import { EmailMenu } from '../components/EmailMenu';
+import { motion, type Variants } from 'motion/react';
 import { Icon } from '../components/Icon';
-import { LocalClock } from '../components/LocalClock';
-import { featuredProject as project, profile } from '../data/site';
+import { ResumeMenu } from '../components/ResumeMenu';
+import { casaBaliIntegrations, featuredProject as project } from '../data/site';
 import { useI18n } from '../i18n/LanguageProvider';
 import styles from './Hero.module.css';
 
@@ -18,131 +9,122 @@ const ease = [0.2, 0.7, 0.2, 1] as const;
 
 const list: Variants = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.1, delayChildren: 0.1 } },
+  show: { transition: { staggerChildren: 0.08, delayChildren: 0.05 } },
 };
 
 const item: Variants = {
-  hidden: { opacity: 0, y: 24 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.8, ease } },
+  hidden: { opacity: 0, y: 20 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.7, ease } },
 };
-
-/** Inclina o cartão levemente seguindo o mouse (só com mouse e sem "reduzir movimento"). */
-function useTilt() {
-  const reduceMotion = useReducedMotion();
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const spring = { stiffness: 180, damping: 22 };
-  const rotateX = useSpring(useTransform(y, [-0.5, 0.5], [5, -5]), spring);
-  const rotateY = useSpring(useTransform(x, [-0.5, 0.5], [-6, 6]), spring);
-
-  const onPointerMove = (event: PointerEvent<HTMLElement>) => {
-    if (reduceMotion || event.pointerType !== 'mouse') return;
-    const rect = event.currentTarget.getBoundingClientRect();
-    x.set((event.clientX - rect.left) / rect.width - 0.5);
-    y.set((event.clientY - rect.top) / rect.height - 0.5);
-  };
-
-  const onPointerLeave = () => {
-    x.set(0);
-    y.set(0);
-  };
-
-  return { style: { rotateX, rotateY }, handlers: { onPointerMove, onPointerLeave } };
-}
 
 export function Hero() {
   const { t } = useI18n();
-  const tilt = useTilt();
+  const panel = t.hero.panel;
+  const lines = t.hero.titleLines;
 
   return (
     <section id="inicio" className={styles.hero} aria-labelledby="hero-title">
       <div className={`container ${styles.grid}`}>
         <motion.div className={styles.text} variants={list} initial="hidden" animate="show">
-          <motion.div variants={item} className={styles.status}>
-            <p className={styles.badge}>
-              <span className={styles.pulse} aria-hidden="true" />
-              {t.hero.available}
-            </p>
-            <LocalClock className={styles.clock} />
-          </motion.div>
-
-          <motion.div variants={item} className={styles.intro}>
-            <h1 id="hero-title" className={styles.name}>
-              {profile.name}
-              <span className={styles.dot}>.</span>
-            </h1>
-            <p className={styles.role}>
-              {t.hero.role} <span className={styles.sep}>&amp;</span> <span className={styles.nowrap}>{t.hero.qa}</span>
-            </p>
-          </motion.div>
-
-          <motion.p variants={item} className={styles.lead}>
-            {t.hero.lead.map((segment, i) =>
-              segment.tone === 'strong' ? <strong key={i}>{segment.text}</strong> : <span key={i}>{segment.text}</span>,
-            )}
+          <motion.p variants={item} className={styles.eyebrow}>
+            <span className={styles.eyebrowStrong}>[{t.hero.eyebrow}]</span>
+            <span>{t.hero.location}</span>
           </motion.p>
 
-          <motion.div variants={item} className={styles.actions}>
-            <a href="#projetos" className={`btn btn-primary ${styles.primary}`}>
-              {t.hero.cta}
-              <Icon name="arrowRight" size={18} strokeWidth={2} />
-            </a>
-            <span className={styles.divider} aria-hidden="true" />
-            <div className={styles.socials}>
-              <EmailMenu triggerClassName="icon-btn" />
-              <a href={profile.github} className="icon-btn" aria-label={`GitHub ${t.a11y.newTab}`} target="_blank" rel="noreferrer">
-                <Icon name="github" />
-              </a>
-              <a href={profile.linkedin} className="icon-btn" aria-label={`LinkedIn ${t.a11y.newTab}`} target="_blank" rel="noreferrer">
-                <Icon name="linkedin" />
-              </a>
+          <motion.h1 variants={item} id="hero-title" className={`display ${styles.title}`}>
+            {lines.map((line, i) => (
+              <span key={line} className={styles.line}>
+                {line}
+                {i === lines.length - 1 && <span className="dot-accent">.</span>}
+              </span>
+            ))}
+          </motion.h1>
+
+          <motion.div variants={item} className={styles.below}>
+            <p className={styles.lead}>{t.hero.lead}</p>
+            <div className={styles.side}>
+              <div>
+                <span className="label">{t.hero.stackLabel}</span>
+                <span className={styles.stack}>{t.hero.stackValue}</span>
+              </div>
+              <div className={styles.links}>
+                <a href="#projetos" className={styles.cta}>
+                  {t.hero.cta} <span aria-hidden="true">↓</span>
+                </a>
+                <ResumeMenu triggerClassName={styles.resume} />
+              </div>
             </div>
           </motion.div>
         </motion.div>
 
-        <motion.div
-          className={styles.cardWrap}
-          initial={{ opacity: 0, y: 32 }}
+        <motion.aside
+          className={styles.panelWrap}
+          aria-labelledby="painel-titulo"
+          initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.25, ease }}
-          {...tilt.handlers}
+          transition={{ duration: 0.8, delay: 0.25, ease }}
         >
-          <motion.a href={project.caseStudyUrl} className={styles.card} style={tilt.style}>
-            {project.screenshots.desktop && (
-              <div className={styles.shot}>
-                <img src={project.screenshots.desktop} alt="" width={1440} height={900} />
-              </div>
-            )}
-
-            <div className={styles.cardBody}>
-              <div className={styles.cardHead}>
-                <div>
-                  <p className={styles.eyebrow}>{t.hero.featured}</p>
-                  <p className={styles.projectName}>{project.name}</p>
-                </div>
-                <span className={styles.caseLink}>
-                  {t.project.actions.caseStudy}
-                  <Icon name="arrowUpRight" size={16} strokeWidth={2} />
+          <div className={`crosshair ${styles.panel}`}>
+            <div className={styles.bar}>
+              <div className={styles.barTitle}>
+                <span className={styles.lights} aria-hidden="true">
+                  <span />
+                  <span />
+                  <span />
                 </span>
+                <span id="painel-titulo">{panel.title}</span>
               </div>
+              <a href={project.caseStudyUrl} className={styles.barLink}>
+                [{panel.caseStudy} →]
+              </a>
+            </div>
 
+            <div className={styles.block}>
+              <div className={styles.blockHead}>
+                <span>{panel.quality}</span>
+                <span className={styles.blockHeadStrong}>{panel.ci}</span>
+              </div>
               <dl className={styles.stats}>
-                {t.hero.stats.map((stat) => (
+                {panel.stats.map((stat) => (
                   <div key={stat.label} className={styles.stat}>
-                    <dt>{stat.label}</dt>
-                    <dd>{stat.value}</dd>
+                    <dt className={styles.statLabel}>{stat.label}</dt>
+                    <dd className={styles.statValue}>{stat.value}</dd>
                   </div>
                 ))}
               </dl>
-
-              <ul className={styles.tags}>
-                {project.stack.slice(0, 5).map((tech) => (
-                  <li key={tech}>{tech}</li>
-                ))}
-              </ul>
+              <div className={styles.blockFoot}>
+                <span>
+                  <span className={styles.footLabel}>{panel.testsLabel}:</span> <strong>{panel.testsValue}</strong>
+                </span>
+                <span>
+                  <span className={styles.footLabel}>{panel.dbLabel}:</span> <strong>{panel.dbValue}</strong>
+                </span>
+              </div>
             </div>
-          </motion.a>
-        </motion.div>
+
+            <div className={styles.block}>
+              <div className={styles.blockHead}>
+                <span>{panel.architecture}</span>
+                <span className={styles.blockHeadStrong}>{panel.integrationsCount}</span>
+              </div>
+              <ol className={styles.layers}>
+                {panel.layers.map((layer, i) => (
+                  <li key={layer.label} className={`${styles.layer} ${i === 1 ? styles.layerMain : ''}`}>
+                    <span className={styles.layerLabel}>{layer.label}</span>
+                    <span className={styles.layerValue}>{layer.value}</span>
+                  </li>
+                ))}
+              </ol>
+              <p className={styles.integrations}>{casaBaliIntegrations.join(' · ')}</p>
+            </div>
+
+            <a href={project.url} target="_blank" rel="noreferrer" className={styles.visit}>
+              {project.domain}
+              <Icon name="arrowUpRight" size={14} strokeWidth={2} />
+              <span className="sr-only">{t.a11y.newTab}</span>
+            </a>
+          </div>
+        </motion.aside>
       </div>
     </section>
   );

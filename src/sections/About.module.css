@@ -1,30 +1,144 @@
-.about {
-  position: relative;
-  z-index: 1;
-  padding: 140px 0 120px;
+.section {
+  padding: 56px 0;
+  border-bottom: 1px solid var(--line);
 }
 
-.inner {
-  max-width: 1040px;
+@media (min-width: 1024px) {
+  .section {
+    padding: 80px 0;
+  }
+}
+
+.grid {
+  display: grid;
+  gap: 32px;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .heading {
+    grid-column: span 4;
+  }
+
+  .content {
+    grid-column: span 8;
+  }
+}
+
+.eyebrow {
+  margin-bottom: 4px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.title {
+  font-size: 24px;
+  line-height: 1.05;
+}
+
+@media (min-width: 640px) {
+  .title {
+    font-size: 36px;
+  }
+}
+
+.content {
+  display: grid;
+  gap: 32px;
+  align-items: start;
+}
+
+@media (min-width: 640px) {
+  .content {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.text {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  gap: 16px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--text-soft);
 }
 
-.paragraph {
-  margin-top: 8px;
-  text-align: center;
-  font-size: clamp(20px, 2.6vw, 30px);
-  line-height: 1.5;
+.timeline {
+  border-top: 1px solid var(--line-strong);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text);
 }
 
-@media (max-width: 767px) {
-  .about {
-    padding: 72px 0;
-  }
+.job {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
 
-  .paragraph {
-    line-height: 1.55;
-    letter-spacing: -0.01em;
-  }
+.company {
+  color: var(--muted);
+}
+
+.period {
+  flex-shrink: 0;
+  color: var(--muted);
+}
+
+.periodCurrent {
+  flex-shrink: 0;
+  text-transform: uppercase;
+}
+
+.card {
+  padding: 20px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.cardTitle {
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+.params {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.param {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.param dt {
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.param dd {
+  text-align: right;
+}
+
+.resumes {
+  display: flex;
+  gap: 12px;
+}
+
+.repo:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }

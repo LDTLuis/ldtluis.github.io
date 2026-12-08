@@ -1,6 +1,6 @@
 import { MotionConfig } from 'motion/react';
-import { Background } from './components/Background';
 import { Header } from './components/Header';
+import { PageFrame } from './components/PageFrame';
 import { useI18n } from './i18n/LanguageProvider';
 import { About } from './sections/About';
 import { Contact } from './sections/Contact';
@@ -17,13 +17,13 @@ export default function App() {
       <a className="skip-link" href="#conteudo">
         {t.a11y.skip}
       </a>
+      <PageFrame />
       <Header />
-      <main id="conteudo" style={{ position: 'relative' }}>
-        <Background />
+      <main id="conteudo" className="page-main">
         <Hero />
-        <About />
-        <Skills />
         <Project />
+        <Skills />
+        <About />
       </main>
       <Contact />
     </MotionConfig>
