@@ -115,6 +115,7 @@
 .metric {
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   padding: 12px;
   border: 1px solid var(--line-strong);
   background: var(--surface);

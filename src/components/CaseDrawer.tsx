@@ -1,5 +1,6 @@
 import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import type { ProjectItem } from '../data/site';
 import { pad } from '../data/site';
 import { useI18n } from '../i18n/LanguageProvider';
@@ -11,7 +12,10 @@ type CaseDrawerProps = {
   onClose: () => void;
 };
 
-/** Painel lateral com o resumo do estudo de caso de um projeto. */
+/**
+ * Painel lateral com o resumo do estudo de caso de um projeto.
+ * Vai direto para o <body>: dentro do <main> (z-index 1) ele ficaria abaixo do cabeçalho.
+ */
 export function CaseDrawer({ project, index, onClose }: CaseDrawerProps) {
   const { t } = useI18n();
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -38,7 +42,7 @@ export function CaseDrawer({ project, index, onClose }: CaseDrawerProps) {
 
   const text = project ? t.project.items[project.id] : null;
 
-  return (
+  return createPortal(
     <AnimatePresence>
       {project && text && (
         <motion.div
@@ -144,6 +148,7 @@ export function CaseDrawer({ project, index, onClose }: CaseDrawerProps) {
           </motion.div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body,
   );
 }
