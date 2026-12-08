@@ -48,10 +48,10 @@ export function Hero() {
                 <span className={styles.stack}>{t.hero.stackValue}</span>
               </div>
               <div className={styles.links}>
-                <a href="#projetos" className={styles.cta}>
+                <a href="#projetos" className={`${styles.cta} tap`}>
                   {t.hero.cta} <span aria-hidden="true">↓</span>
                 </a>
-                <ResumeMenu triggerClassName={styles.resume} />
+                <ResumeMenu triggerClassName={`${styles.resume} tap`} />
               </div>
             </div>
           </motion.div>
@@ -74,7 +74,7 @@ export function Hero() {
                 </span>
                 <span id="painel-titulo">{panel.title}</span>
               </div>
-              <a href={project.caseStudyUrl} className={styles.barLink}>
+              <a href={project.caseStudyUrl} className={`${styles.barLink} tap`}>
                 [{panel.caseStudy} →]
               </a>
             </div>

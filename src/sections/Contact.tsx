@@ -51,7 +51,7 @@ export function Contact({ index = 4 }: { index?: number }) {
           </p>
           <p className={styles.bottomRight}>
             <span>{profile.site.toUpperCase()}</span>
-            <a href="#inicio" className={styles.top}>
+            <a href="#inicio" className={`${styles.top} tap`}>
               {t.footer.backToTop} ↑
             </a>
           </p>

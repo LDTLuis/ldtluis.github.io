@@ -56,7 +56,7 @@ export function Header({ back }: HeaderProps) {
         </a>
 
         {back ? (
-          <a href={back.href} className={styles.back}>
+          <a href={back.href} className={`${styles.back} tap`}>
             <Icon name="arrowLeft" size={14} strokeWidth={2} />
             {back.label}
           </a>
@@ -87,7 +87,7 @@ export function Header({ back }: HeaderProps) {
           {!back && (
             <button
               type="button"
-              className={styles.menuButton}
+              className={`${styles.menuButton} tap`}
               aria-expanded={menuOpen}
               aria-controls="menu-celular"
               aria-label={menuOpen ? t.a11y.closeMenu : t.a11y.openMenu}

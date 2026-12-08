@@ -328,3 +328,9 @@
 .footLabel {
   text-transform: uppercase;
 }
+
+@media (pointer: coarse) {
+  .visit {
+    min-height: 44px;
+  }
+}

@@ -55,7 +55,7 @@ export function About() {
                       href={resume.href}
                       download={resume.fileName}
                       hrefLang={resume.lang}
-                      className="text-link"
+                      className="text-link tap"
                       aria-label={`${t.a11y.resumeIn} ${t.languageNames[resume.lang]}`}
                     >
                       {resume.short} ↧
@@ -66,7 +66,7 @@ export function About() {
               <div className={styles.param}>
                 <dt>{a.repository}</dt>
                 <dd>
-                  <a href={profile.github} target="_blank" rel="noreferrer" className={styles.repo}>
+                  <a href={profile.github} target="_blank" rel="noreferrer" className={`${styles.repo} tap`}>
                     {displayUrl(profile.github)} ↗<span className="sr-only">{t.a11y.newTab}</span>
                   </a>
                 </dd>

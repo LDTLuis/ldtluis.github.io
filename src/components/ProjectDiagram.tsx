@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import type { Dictionary } from '../i18n/translations';
 import styles from './ProjectDiagram.module.css';
 
@@ -11,7 +12,7 @@ export function ProjectDiagram({ diagram }: { diagram: Diagram }) {
         <span>{diagram.title}</span>
         <span className={styles.strong}>{diagram.tag}</span>
       </div>
-      <ol className={styles.nodes} style={{ gridTemplateColumns: `repeat(${diagram.nodes.length}, minmax(0, 1fr))` }}>
+      <ol className={styles.nodes} style={{ '--cols': diagram.nodes.length } as CSSProperties}>
         {diagram.nodes.map((node, i) => (
           <li key={node.top} className={`${styles.node} ${i === diagram.active ? styles.nodeActive : ''}`}>
             {node.top}

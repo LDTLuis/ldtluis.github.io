@@ -376,3 +376,14 @@ img {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--accent);
 }
+
+/* Links e botões pequenos ganham área de toque de 44px em telas de toque */
+@media (pointer: coarse) {
+  .tap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}

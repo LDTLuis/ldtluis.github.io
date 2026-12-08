@@ -221,3 +221,9 @@
 .mobileResumes :global(.btn) {
   flex: 1;
 }
+
+@media (pointer: coarse) {
+  .brand {
+    min-height: 44px;
+  }
+}

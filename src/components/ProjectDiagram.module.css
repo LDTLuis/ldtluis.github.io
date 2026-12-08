@@ -26,6 +26,7 @@
 
 .nodes {
   display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
   gap: 8px;
   text-align: center;
 }
@@ -58,4 +59,19 @@
 .footer {
   padding-top: 6px;
   border-top: 1px solid var(--line);
+}
+
+/* Celular: 4 etapas não cabem lado a lado sem quebrar palavras */
+@media (max-width: 479px) {
+  .diagram {
+    height: auto;
+  }
+
+  .nodes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .node:last-child:nth-child(odd) {
+    grid-column: span 2;
+  }
 }

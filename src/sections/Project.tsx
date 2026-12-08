@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useState, useSyncExternalStore } from 'react';
 import { CaseDrawer } from '../components/CaseDrawer';
 import { ProjectDiagram } from '../components/ProjectDiagram';
 import { Reveal } from '../components/Reveal';
@@ -7,12 +7,27 @@ import { pad, projects } from '../data/site';
 import { useI18n } from '../i18n/LanguageProvider';
 import styles from './Project.module.css';
 
+const hoverQuery = '(hover: hover)';
+
+/** Se o aparelho tem cursor (mouse/trackpad); em telas de toque não existe "passar o cursor". */
+function useCanHover() {
+  return useSyncExternalStore(
+    (onChange) => {
+      const media = window.matchMedia(hoverQuery);
+      media.addEventListener('change', onChange);
+      return () => media.removeEventListener('change', onChange);
+    },
+    () => window.matchMedia(hoverQuery).matches,
+  );
+}
+
 /** Índice de projetos: lista editorial à direita, prévia esquemática à esquerda e painel com o estudo de caso. */
 export function Project() {
   const { t } = useI18n();
   const [active, setActive] = useState(0);
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const close = useCallback(() => setOpenIndex(null), []);
+  const canHover = useCanHover();
 
   const current = projects[active];
   const text = t.project.items[current.id];
@@ -25,7 +40,7 @@ export function Project() {
           index={1}
           eyebrow={t.project.eyebrow}
           title={t.project.title}
-          note={`[${t.project.hint}]`}
+          note={`[${canHover ? t.project.hint : t.project.hintTouch}]`}
         />
 
         <div className={styles.grid}>
@@ -47,7 +62,7 @@ export function Project() {
                     </li>
                   ))}
                 </ul>
-                <button type="button" className={styles.details} onClick={() => setOpenIndex(active)}>
+                <button type="button" className={`${styles.details} tap`} onClick={() => setOpenIndex(active)}>
                   {t.project.details} →
                 </button>
               </div>

@@ -19,7 +19,7 @@ export function LanguageSwitch() {
             key={option.value}
             type="button"
             lang={option.value === 'pt' ? 'pt-BR' : 'en'}
-            className={`${styles.option} ${selected ? styles.selected : ''}`}
+            className={`${styles.option} ${selected ? styles.selected : ''} tap`}
             aria-pressed={selected}
             aria-label={option.name}
             onClick={() => setLang(option.value)}
