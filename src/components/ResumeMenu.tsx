@@ -53,7 +53,7 @@ export function ResumeMenu({ className = '', triggerClassName = '' }: { classNam
                   <span className={styles.short} aria-hidden="true">
                     {resume.short}
                   </span>
-                  <span className={styles.label}>{resume.label}</span>
+                  <span className={styles.label}>{t.languageNames[resume.lang]}</span>
                   <Icon name="download" size={16} strokeWidth={2} className={styles.optionIcon} />
                 </a>
               </li>

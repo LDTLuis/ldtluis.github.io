@@ -56,7 +56,7 @@ export function About() {
                       download={resume.fileName}
                       hrefLang={resume.lang}
                       className="text-link"
-                      aria-label={`${t.a11y.resumeIn} ${resume.label}`}
+                      aria-label={`${t.a11y.resumeIn} ${t.languageNames[resume.lang]}`}
                     >
                       {resume.short} ↧
                     </a>

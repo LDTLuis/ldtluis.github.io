@@ -22,6 +22,8 @@ const pt = {
     contact: 'Contato',
   },
   resume: 'Currículo',
+  /** Nomes dos idiomas dos currículos, escritos no idioma do site. */
+  languageNames: { pt: 'Português', en: 'Inglês' },
   header: {
     tagline: 'Full Stack & QA',
     available: 'Disponível p/ oportunidades',
@@ -467,6 +469,7 @@ const en: Dictionary = {
     contact: 'Contact',
   },
   resume: 'Resume',
+  languageNames: { pt: 'Portuguese', en: 'English' },
   header: {
     tagline: 'Full Stack & QA',
     available: 'Open to opportunities',

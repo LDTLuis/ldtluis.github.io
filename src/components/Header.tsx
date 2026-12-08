@@ -125,7 +125,7 @@ export function Header({ back }: HeaderProps) {
                   download={resume.fileName}
                   hrefLang={resume.lang}
                   className="btn btn-outline"
-                  aria-label={`${t.a11y.resumeIn} ${resume.label}`}
+                  aria-label={`${t.a11y.resumeIn} ${t.languageNames[resume.lang]}`}
                   onClick={closeMenu}
                 >
                   PDF · {resume.short}
