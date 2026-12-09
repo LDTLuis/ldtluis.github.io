@@ -1,3 +1,4 @@
+import { motion } from 'motion/react';
 import { useCallback, useState, useSyncExternalStore } from 'react';
 import { CaseDrawer } from '../components/CaseDrawer';
 import { ProjectDiagram } from '../components/ProjectDiagram';
@@ -8,6 +9,9 @@ import { useI18n } from '../i18n/LanguageProvider';
 import styles from './Project.module.css';
 
 const hoverQuery = '(hover: hover)';
+
+/** Curva de saída rápida: a troca responde na hora e assenta suave. */
+const easeOut = [0.2, 0.7, 0.2, 1] as const;
 
 /** Se o aparelho tem cursor (mouse/trackpad); em telas de toque não existe "passar o cursor". */
 function useCanHover() {
@@ -46,26 +50,34 @@ export function Project() {
         <div className={styles.grid}>
           <Reveal className={styles.previewCol}>
             <div className={`crosshair ${styles.preview}`} aria-live="polite">
-              <div className={styles.previewHead}>
-                <span className={styles.previewCode}>
-                  {pad(active + 1)} / {text.title.split(' — ')[0]}
-                </span>
-                <span className={styles.badge}>{text.metricBadge}</span>
-              </div>
-              <ProjectDiagram diagram={text.diagram} />
-              <p className={styles.summary}>{text.summary}</p>
-              <div className={styles.previewFoot}>
-                <ul className={styles.stack}>
-                  {current.stack.map((tech) => (
-                    <li key={tech} className="chip">
-                      {tech}
-                    </li>
-                  ))}
-                </ul>
-                <button type="button" className={`${styles.details} tap`} onClick={() => setOpenIndex(active)}>
-                  {t.project.details} →
-                </button>
-              </div>
+              {/* key muda a cada projeto: o conteúdo novo entra com fade curto, sem esperar o anterior sair */}
+              <motion.div
+                key={current.id}
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.22, ease: easeOut }}
+              >
+                <div className={styles.previewHead}>
+                  <span className={styles.previewCode}>
+                    {pad(active + 1)} / {text.title.split(' — ')[0]}
+                  </span>
+                  <span className={styles.badge}>{text.metricBadge}</span>
+                </div>
+                <ProjectDiagram diagram={text.diagram} />
+                <p className={styles.summary}>{text.summary}</p>
+                <div className={styles.previewFoot}>
+                  <ul className={styles.stack}>
+                    {current.stack.map((tech) => (
+                      <li key={tech} className="chip">
+                        {tech}
+                      </li>
+                    ))}
+                  </ul>
+                  <button type="button" className={`${styles.details} tap`} onClick={() => setOpenIndex(active)}>
+                    {t.project.details} →
+                  </button>
+                </div>
+              </motion.div>
             </div>
           </Reveal>
 
@@ -88,6 +100,14 @@ export function Project() {
                       }}
                     >
                       <span className={styles.rowBar} aria-hidden="true" />
+                      {isActive && (
+                        <motion.span
+                          layoutId="project-index-indicator"
+                          className={styles.rowIndicator}
+                          transition={{ duration: 0.3, ease: easeOut }}
+                          aria-hidden="true"
+                        />
+                      )}
                       <span className={styles.rowMain}>
                         <span className={styles.rowIndex}>{pad(i + 1)}</span>
                         <span>

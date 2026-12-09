@@ -165,8 +165,16 @@
   opacity: 0.6;
 }
 
+/* No item ativo, a barra fixa dá lugar ao indicador que desliza entre as linhas */
 .rowActive .rowBar {
-  opacity: 1;
+  opacity: 0;
+}
+
+.rowIndicator {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: var(--accent);
 }
 
 .rowMain {
