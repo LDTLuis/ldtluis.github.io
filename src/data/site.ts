@@ -13,8 +13,8 @@ export const profile = {
   site: 'ldtluis.github.io',
   /** Currículo em PDF por idioma (arquivos em public/); o nome do idioma vem de t.languageNames. */
   resumes: [
-    { lang: 'pt', short: 'PT', href: `${base}curriculo-luis-borges-pt.pdf`, fileName: 'Currículo - Luis Borges.pdf' },
-    { lang: 'en', short: 'EN', href: `${base}resume-luis-borges-en.pdf`, fileName: 'Resume - Luis Borges.pdf' },
+    { lang: 'pt', short: 'PT', href: `${base}${encodeURIComponent('Currículo Luis Borges.pdf')}`, fileName: 'Currículo Luis Borges.pdf' },
+    { lang: 'en', short: 'EN', href: `${base}${encodeURIComponent('CV Luis Borges.pdf')}`, fileName: 'CV Luis Borges.pdf' },
   ] as const,
 };
 
