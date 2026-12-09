@@ -385,6 +385,11 @@ img {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+  }
+
+  /* Classe repetida: o tamanho mínimo vence o min-width dos componentes
+     independentemente da ordem em que o CSS de cada página é carregado */
+  .tap.tap {
     min-width: 44px;
     min-height: 44px;
   }
