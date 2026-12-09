@@ -377,9 +377,11 @@ img {
   background: var(--accent);
 }
 
-/* Links e botões pequenos ganham área de toque de 44px em telas de toque */
+/* Links e botões pequenos ganham área de toque de 44px em telas de toque.
+   :where() zera a especificidade, então um componente que esconde o elemento
+   (ex.: botão de menu escondido a partir de 768px) continua escondido. */
 @media (pointer: coarse) {
-  .tap {
+  :where(.tap) {
     display: inline-flex;
     align-items: center;
     justify-content: center;

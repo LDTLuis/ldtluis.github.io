@@ -15,7 +15,7 @@
   background: rgba(20, 22, 27, 0.5);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .matrix {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -32,7 +32,7 @@
   border-top: 1px solid var(--line-strong);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .column + .column {
     border-top: 0;
     border-left: 1px solid var(--line-strong);
