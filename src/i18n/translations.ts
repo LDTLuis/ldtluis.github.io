@@ -159,7 +159,7 @@ const pt = {
           },
         ],
         metrics: [
-          { value: '349', label: 'testes no Motor' },
+          { value: '358', label: 'testes no Motor' },
           { value: '330', label: 'testes no Desktop' },
           { value: '12', label: 'módulos de engenharia' },
           { value: '<1 s', label: '500 leituras' },
@@ -651,7 +651,7 @@ const en: Dictionary = {
           },
         ],
         metrics: [
-          { value: '349', label: 'engine tests' },
+          { value: '358', label: 'engine tests' },
           { value: '330', label: 'Desktop tests' },
           { value: '12', label: 'engineering modules' },
           { value: '<1 s', label: '500 readings' },
