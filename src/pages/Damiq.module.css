@@ -349,3 +349,20 @@
     content: '↑ ';
   }
 }
+
+/* Captura em largura total abaixo do texto: a tela do Desktop é densa
+   e, ao lado do texto, ficava pequena demais para ler. */
+.heroShotWide {
+  min-width: 0;
+}
+
+@media (min-width: 1024px) {
+  .heroTextWide {
+    grid-column: span 10;
+  }
+
+  .heroShotWide {
+    grid-column: 1 / -1;
+    margin-top: 16px;
+  }
+}

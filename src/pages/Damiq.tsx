@@ -43,7 +43,7 @@ export function Damiq() {
         {/* Abertura */}
         <section id="inicio" className={cs.hero} aria-labelledby="estudo-titulo">
           <div className={`container ${cs.heroGrid}`}>
-            <motion.div className={cs.heroText} variants={list} initial="hidden" animate="show">
+            <motion.div className={`${cs.heroText} ${styles.heroTextWide}`} variants={list} initial="hidden" animate="show">
               <motion.p variants={item} className={cs.eyebrow}>
                 <span className={cs.eyebrowStrong}>[{c.eyebrow}]</span>
                 <span className={styles.statusTag}>
@@ -78,7 +78,7 @@ export function Damiq() {
             </motion.div>
 
             <motion.div
-              className={cs.heroShot}
+              className={styles.heroShotWide}
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.25, ease }}
@@ -94,7 +94,14 @@ export function Damiq() {
                   <span className={cs.windowDomain}>DAMIQ Desktop</span>
                 </figcaption>
                 <div className={cs.windowBody}>
-                  <img src={`${base}projetos/damiq-visao-geral.webp`} alt={c.shotAlt} width={1920} height={1165} />
+                  <img
+                    src={`${base}projetos/damiq-visao-geral.webp`}
+                    srcSet={`${base}projetos/damiq-visao-geral.webp 1920w, ${base}projetos/damiq-visao-geral-2x.webp 3168w`}
+                    sizes="(min-width: 1440px) 1380px, 100vw"
+                    alt={c.shotAlt}
+                    width={1920}
+                    height={1165}
+                  />
                 </div>
               </figure>
             </motion.div>
