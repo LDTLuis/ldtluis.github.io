@@ -84,6 +84,13 @@ export const projects: ProjectItem[] = [
     ],
   },
   {
+    id: 'damiq',
+    year: 2026,
+    stack: ['Java 21', 'JavaFX', 'Spring', 'Python', 'React', 'PostgreSQL', 'SQLite'],
+    image: `${base}projetos/damiq-visao-geral.webp`,
+    actions: [{ label: 'caseStudy', href: `${base}estudo-de-caso/damiq/`, primary: true }],
+  },
+  {
     id: 'qaEcommerce',
     year: 2026,
     stack: ['Playwright', 'TypeScript', 'Gherkin', 'Postman', 'GitHub Actions'],

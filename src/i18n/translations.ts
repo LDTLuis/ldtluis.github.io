@@ -131,6 +131,52 @@ const pt = {
           footer: ['Constraint: EXCLUDE (GiST)', 'Reserva: 15 min'],
         },
       },
+      damiq: {
+        title: 'DAMIQ — Segurança de barragens',
+        shortDesc: 'Monitoramento de barragens: leituras de campo, cálculos de engenharia e Plano de Ação de Emergência',
+        status: 'Em desenvolvimento',
+        metricBadge: '32 cálculos de engenharia',
+        summary:
+          'Três partes: Central web (Spring Boot, React, PostgreSQL), Desktop que funciona sem internet (Java 21, JavaFX, SQLite) e Motor de Cálculo em Python, integrados por contrato JSON versionado.',
+        problem:
+          'Leituras de instrumentos de barragens ainda passam por planilhas soltas. O sistema precisava validar as leituras, aplicar os critérios de cada barragem, gerar alertas que não se perdem e conduzir a emergência do PAE, tudo funcionando no campo sem rede.',
+        decisions: [
+          {
+            label: 'Integração',
+            text: 'O Motor em Python roda como processo externo, com contrato JSON versionado; os testes do Desktop rodam contra o Motor real.',
+          },
+          {
+            label: 'Arquitetura',
+            text: 'DDD + hexagonal em 5 módulos Gradle, com uma tarefa que quebra o build se um módulo depender do que não deve.',
+          },
+          {
+            label: 'Auditoria',
+            text: 'Gatilhos no banco registram toda alteração com o antes e o depois, para nenhum caminho do código escapar.',
+          },
+          {
+            label: 'Offline',
+            text: 'SQLite em cada aparelho e PostgreSQL na Central; cada aparelho recebe só as barragens dele (LGPD).',
+          },
+        ],
+        metrics: [
+          { value: '349', label: 'testes no Motor' },
+          { value: '330', label: 'testes no Desktop' },
+          { value: '12', label: 'módulos de engenharia' },
+          { value: '<1 s', label: '500 leituras' },
+        ],
+        diagram: {
+          title: 'Fluxo do sistema',
+          tag: 'Offline primeiro',
+          nodes: [
+            { top: 'Central', bottom: 'Cadastros' },
+            { top: 'Desktop', bottom: 'Leituras' },
+            { top: 'Motor', bottom: 'Cálculos' },
+            { top: 'Alertas', bottom: 'PAE' },
+          ],
+          active: 1,
+          footer: ['Contrato: JSON 1.0', 'Java + Python'],
+        },
+      },
       qaEcommerce: {
         title: 'QA de e-commerce — Cupom & frete',
         shortDesc: 'Validação de cupom de desconto e frete grátis, da documentação à automação',
@@ -575,6 +621,52 @@ const en: Dictionary = {
           ],
           active: 1,
           footer: ['Constraint: EXCLUDE (GiST)', 'Hold: 15 min'],
+        },
+      },
+      damiq: {
+        title: 'DAMIQ — Dam safety monitoring',
+        shortDesc: 'Dam monitoring: field readings, engineering calculations and the Emergency Action Plan',
+        status: 'In development',
+        metricBadge: '32 engineering calculations',
+        summary:
+          'Three parts: a web Configuration Hub (Spring Boot, React, PostgreSQL), an offline-first Desktop app (Java 21, JavaFX, SQLite) and a Python Calculation Engine, integrated through a versioned JSON contract.',
+        problem:
+          'Dam instrument readings still live in scattered spreadsheets. The system had to validate readings, apply each dam’s criteria, raise alerts that never get lost and manage emergency response under the Emergency Action Plan, all working in the field without a network.',
+        decisions: [
+          {
+            label: 'Integration',
+            text: 'The Python engine runs as an external process behind a versioned JSON contract; the Desktop’s tests run against the real engine.',
+          },
+          {
+            label: 'Architecture',
+            text: 'DDD + hexagonal across 5 Gradle modules, with a build task that fails if a module depends on something it shouldn’t.',
+          },
+          {
+            label: 'Audit',
+            text: 'Database triggers record every change with before and after values, so no code path can skip the log.',
+          },
+          {
+            label: 'Offline',
+            text: 'SQLite on each device and PostgreSQL at the hub; each device receives only its own dams, in line with Brazil’s LGPD.',
+          },
+        ],
+        metrics: [
+          { value: '349', label: 'engine tests' },
+          { value: '330', label: 'Desktop tests' },
+          { value: '12', label: 'engineering modules' },
+          { value: '<1 s', label: '500 readings' },
+        ],
+        diagram: {
+          title: 'System flow',
+          tag: 'Offline first',
+          nodes: [
+            { top: 'Hub', bottom: 'Registry' },
+            { top: 'Desktop', bottom: 'Readings' },
+            { top: 'Engine', bottom: 'Calculations' },
+            { top: 'Alerts', bottom: 'EAP' },
+          ],
+          active: 1,
+          footer: ['Contract: JSON 1.0', 'Java + Python'],
         },
       },
       qaEcommerce: {

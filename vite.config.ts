@@ -9,6 +9,7 @@ export default defineConfig({
       input: {
         inicio: 'index.html',
         estudoDeCaso: 'estudo-de-caso/spa-casa-bali/index.html',
+        estudoDeCasoDamiq: 'estudo-de-caso/damiq/index.html',
       },
     },
   },
